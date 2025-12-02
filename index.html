@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <title>Electron Code Shell</title>
-
-  <!-- No CSP while developing, to keep things simple -->
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -39,20 +37,25 @@
     </div>
   </div>
 
-  <!-- 1) Save Electron/Node require BEFORE Monaco touches it -->
+  <!-- 1) Save Electron's Node require -->
   <script>
-    window.nodeRequire = require;       // Electron's Node require
+    window.nodeRequire = require;         // Node/Electron require
   </script>
 
-  <!-- 2) Load Monaco AMD loader from CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs/loader.min.js"></script>
-
-  <!-- 3) Save AMD require explicitly so we can use it safely -->
+  <!-- 2) Configure AMD loader path for Monaco BEFORE loader.js -->
   <script>
-    window.amdRequire = require;        // Monaco's AMD require
+    // This "require" is a plain config object, not Node's require.
+    var require = {
+      paths: {
+        vs: "./node_modules/monaco-editor/min/vs"
+      }
+    };
   </script>
 
-  <!-- 4) Our app logic -->
+  <!-- 3) Load Monaco AMD loader from node_modules -->
+  <script src="./node_modules/monaco-editor/min/vs/loader.js"></script>
+
+  <!-- 4) Your renderer logic -->
   <script src="./renderer.js"></script>
 </body>
 </html>

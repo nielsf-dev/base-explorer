@@ -1,4 +1,4 @@
-// Use Electron's require, not Monaco's AMD one
+// Use Electron's Node require that we saved in index.html
 const { ipcRenderer } = window.nodeRequire("electron");
 
 // ----- Fake project structure -----
@@ -147,7 +147,6 @@ function closeTab(id) {
 
   const [removed] = openTabs.splice(idx, 1);
 
-  // dispose Monaco model to avoid leaks
   if (removed.model) {
     removed.model.dispose();
   }
@@ -162,19 +161,13 @@ function closeTab(id) {
 
 // ----- Editor / Monaco -----
 function initMonaco() {
-  const amdRequire = window.amdRequire;
-  if (!amdRequire) {
-    console.error("Monaco AMD loader (amdRequire) not found");
+  // This "require" is Monaco's AMD loader (from loader.js)
+  if (typeof require !== "function") {
+    console.error("AMD require is not available");
     return;
   }
 
-  amdRequire.config({
-    paths: {
-      vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs"
-    }
-  });
-
-  amdRequire(["vs/editor/editor.main"], () => {
+  require(["vs/editor/editor.main"], () => {
     const editorContainer = document.getElementById("editor-container");
 
     editor = monaco.editor.create(editorContainer, {
@@ -213,7 +206,6 @@ function detectLanguageFromPath(path) {
 }
 
 function openFile(path) {
-  // If Monaco isn't ready yet, just log and bail
   if (!monacoReady || typeof monaco === "undefined" || !monaco.editor) {
     console.error("Monaco not ready yet, cannot open:", path);
     return;
