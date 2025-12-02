@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Electron Code Shell</title>
+
+  <!-- No CSP while developing, to keep things simple -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 🔹 Custom title bar -->
+    <div id="titlebar">
+      <div id="menu-bar">
+        <div class="menu-item">File</div>
+        <div class="menu-item">Edit</div>
+        <div class="menu-item">View</div>
+        <div class="menu-item">Help</div>
+      </div>
+      <div id="title">Electron Code Shell</div>
+      <div id="window-controls">
+        <div class="window-button" data-action="minimize">—</div>
+        <div class="window-button" data-action="maximize">□</div>
+        <div class="window-button close" data-action="close">✕</div>
+      </div>
+    </div>
+
+    <!-- 🔹 Main content under the title bar -->
+    <div id="content">
+      <div id="sidebar">
+        <div class="pane-header">Explorer</div>
+        <div id="file-tree"></div>
+      </div>
+
+      <div id="main">
+        <div id="tabs"></div>
+        <div id="editor-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1) Save Electron/Node require BEFORE Monaco touches it -->
+  <script>
+    window.nodeRequire = require;       // Electron's Node require
+  </script>
+
+  <!-- 2) Load Monaco AMD loader from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs/loader.min.js"></script>
+
+  <!-- 3) Save AMD require explicitly so we can use it safely -->
+  <script>
+    window.amdRequire = require;        // Monaco's AMD require
+  </script>
+
+  <!-- 4) Our app logic -->
+  <script src="./renderer.js"></script>
+</body>
+</html>

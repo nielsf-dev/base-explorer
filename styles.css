@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #1e1e1e;
+  color: #ddd;
+}
+
+/* App as column: title bar at top, rest below */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 🔹 Custom title bar */
+#titlebar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2d2d30;
+  color: #ccc;
+  -webkit-app-region: drag;    /* draggable like real title bar */
+  padding: 0 6px;
+  font-size: 13px;
+}
+
+#menu-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-item {
+  padding: 0 4px;
+  cursor: default;
+}
+
+.menu-item:hover {
+  background: #3e3e42;
+}
+
+/* App title in center (optional) */
+#title {
+  flex: 1;
+  text-align: center;
+  pointer-events: none; /* keep drag region working */
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Window buttons on the right */
+#window-controls {
+  display: flex;
+  -webkit-app-region: no-drag;   /* buttons must not be draggable */
+}
+
+.window-button {
+  width: 46px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.window-button:hover {
+  background: #3e3e42;
+}
+
+.window-button.close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+/* 🔹 Main content area (same as before but wrapped in #content) */
+#content {
+  flex: 1;
+  display: flex;
+}
+
+/* Sidebar (Explorer) */
+#sidebar {
+  width: 260px;
+  border-right: 1px solid #333;
+  background: #252526;
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-header {
+  padding: 8px 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #bbb;
+  border-bottom: 1px solid #333;
+}
+
+/* File tree */
+#file-tree {
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.file-node {
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  user-select: none;
+}
+
+.file-node:hover {
+  background: #37373d;
+}
+
+.file-node.active {
+  background: #094771;
+  color: #fff;
+}
+
+.file-node.folder {
+  font-weight: 600;
+}
+
+/* Main content */
+#main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+}
+
+/* Tabs */
+#tabs {
+  display: flex;
+  height: 32px;
+  background: #252526;
+  border-bottom: 1px solid #333;
+  overflow-x: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border-right: 1px solid #333;
+  color: #ccc;
+}
+
+.tab.active {
+  background: #1e1e1e;
+  color: #fff;
+}
+
+.tab .close {
+  margin-left: 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Editor */
+#editor-container {
+  flex: 1;
+  min-height: 0;
+}
